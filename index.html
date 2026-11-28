@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
@@ -589,12 +589,16 @@
             </li>
           </ol>
 
-          <p class="direct-contact" data-i18n="adm_contact">
-            Prefer to talk directly? Reach our Oceanside admissions desk once live via phone or email, or submit your details here for a reply within one business day.
+          <p class="direct-contact">
+            <span data-i18n="adm_contact">Prefer to email directly? Reach our admissions team at</span>
+            <a href="mailto:shiraziromina001@gmail.com">shiraziromina001@gmail.com</a>
+            <span data-i18n="adm_contact_end">or submit your details here for a reply within one business day.</span>
           </p>
         </div>
 
-        <form id="tour-form" class="tour-form" action="#admissions" method="post" aria-labelledby="form-heading" novalidate>
+        <form id="tour-form" class="tour-form" action="https://formsubmit.co/shiraziromina001@gmail.com" method="POST" aria-labelledby="form-heading" novalidate>
+          <input type="hidden" name="_subject" value="New Private Tour Inquiry - Bright Beginnings Coastal Academy">
+          <input type="hidden" name="_template" value="table">
           <h3 id="form-heading" data-i18n="form_h3">Request a Private Tour</h3>
 
           <div class="hp-field" aria-hidden="true">
@@ -716,15 +720,16 @@
         <p class="footer-brand" data-i18n="brand_name">Bright Beginnings Coastal Academy</p>
         <p class="footer-note" data-i18n="foot_loc">Oceanside, California · Serving Oceanside, Carlsbad, Encinitas, and Camp Pendleton</p>
         <p class="footer-note" data-i18n="foot_hours">Core Day 8:30 AM to 3:30 PM · Extended Care 7:30 AM to 5:30 PM · California Family Child Care Home (License # Pending)</p>
+        <p class="footer-note"><a href="mailto:shiraziromina001@gmail.com">shiraziromina001@gmail.com</a></p>
       </div>
       <div class="footer-right">
         <p class="footer-farsi" lang="fa" dir="rtl">خوش آمدید · به آکادمی ساحلی خوش آمدید</p>
-        <p class="footer-note" data-i18n="foot_copy">&copy; 2026 Bright Beginnings Coastal Academy. Draft concept preview.</p>
+        <p class="footer-note" data-i18n="foot_copy">&copy; 2026 Bright Beginnings Coastal Academy.</p>
       </div>
     </div>
   </footer>
 
-  <script src="i18n.js" defer></script>
-  <script src="main.js" defer></script>
+  <script src="i18n.js?v=3" defer></script>
+  <script src="main.js?v=3" defer></script>
 </body>
 </html>

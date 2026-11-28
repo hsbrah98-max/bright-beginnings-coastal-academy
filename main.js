@@ -184,7 +184,7 @@
     r.addEventListener("change", () => validateRadio("schedule", "schedule-error", "err_sched", ""));
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const honeypot = document.getElementById("website-check");
@@ -208,36 +208,82 @@
       return;
     }
 
+    const submitBtn = document.getElementById("submit-tour-btn");
+    const origBtnText = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = getMsg("btn_sending", "Sending request...");
+    }
+
     const data = new FormData(form);
     const parentName = String(data.get("parent_name") || "").trim();
+    const parentEmail = String(data.get("parent_email") || "").trim();
+    const parentPhone = String(data.get("parent_phone") || "").trim();
     const childDetails = String(data.get("child_details") || "").trim();
+    const familyNotes = String(data.get("family_notes") || "").trim();
     const selectedTrack = form.querySelector('input[name="track"]:checked');
     const selectedSched = form.querySelector('input[name="schedule"]:checked');
     const trackLabel = selectedTrack ? form.querySelector(`label[for="${selectedTrack.id}"]`)?.textContent || String(data.get("track")) : "";
     const schedLabel = selectedSched ? form.querySelector(`label[for="${selectedSched.id}"]`)?.textContent || String(data.get("schedule")) : "";
 
-    statusEl.hidden = false;
-    statusEl.textContent = "";
+    const renderStatus = (titleText, bodyText) => {
+      statusEl.hidden = false;
+      statusEl.textContent = "";
+      const strong = document.createElement("strong");
+      strong.textContent = titleText;
+      const details = document.createElement("p");
+      details.style.marginTop = "0.45rem";
+      details.style.marginBottom = "0";
+      details.textContent = bodyText;
+      statusEl.append(strong, details);
+      statusEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
 
-    const strong = document.createElement("strong");
-    strong.textContent = getMsg(
-      "status_title",
-      "Thank you, {name}. Your private tour request is ready."
-    ).replace("{name}", parentName);
+    try {
+      const resp = await fetch("https://formsubmit.co/ajax/shiraziromina001@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Private Tour Inquiry: ${parentName} (${childDetails})`,
+          _template: "table",
+          _replyto: parentEmail,
+          "Parent Name": parentName,
+          Email: parentEmail,
+          Phone: parentPhone,
+          "Child Age & Start": childDetails,
+          "Learning Track": trackLabel,
+          Schedule: schedLabel,
+          Notes: familyNotes || "None provided",
+          "Site Language": currentLang === "fa" ? "Farsi" : "English",
+        }),
+      });
 
-    const details = document.createElement("p");
-    details.style.marginTop = "0.45rem";
-    details.style.marginBottom = "0";
-    details.textContent = getMsg(
-      "status_body",
-      "Summary captured for {child} ({track}, {schedule}). Once connected to your live form endpoint or Calendly link, this request will notify Director Leila immediately."
-    )
-      .replace("{child}", childDetails)
-      .replace("{track}", trackLabel)
-      .replace("{schedule}", schedLabel);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
-    statusEl.append(strong, details);
-    statusEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    form.reset();
+      renderStatus(
+        getMsg("status_title", "Thank you, {name}. Your private tour request has been sent.").replace("{name}", parentName),
+        getMsg(
+          "status_body",
+          "Your details for {child} ({track}, {schedule}) were sent to shiraziromina001@gmail.com. We will follow up within one business day."
+        )
+          .replace("{child}", childDetails)
+          .replace("{track}", trackLabel)
+          .replace("{schedule}", schedLabel)
+      );
+      form.reset();
+    } catch (_err) {
+      renderStatus(
+        getMsg("status_fallback_title", "Please email us directly to complete your tour request."),
+        getMsg(
+          "status_fallback_body",
+          "We could not submit the form automatically right now. Please send your note directly to shiraziromina001@gmail.com."
+        )
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
+    }
   });
 })();
