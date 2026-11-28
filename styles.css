@@ -183,6 +183,102 @@ a:hover {
   gap: 0.75rem;
 }
 
+/* Language Toggle Slider (EN / Farsi) */
+.lang-slider {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-width: 7.4rem;
+  min-height: 44px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  cursor: pointer;
+  font: inherit;
+  flex-shrink: 0;
+}
+
+.lang-slider:hover {
+  border-color: var(--accent);
+}
+
+.lang-thumb {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  width: calc(50% - 3px);
+  border-radius: 3px;
+  background: var(--accent);
+  transition: transform 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-thumb {
+    transition: none;
+  }
+}
+
+.lang-slider[aria-checked="true"] .lang-thumb {
+  transform: translateX(100%);
+}
+
+.lang-opt {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.35rem 0.55rem;
+  transition: color 0.2s ease;
+}
+
+.lang-en {
+  color: #ffffff;
+}
+
+.lang-fa {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: var(--ink);
+}
+
+.lang-slider[aria-checked="true"] .lang-en {
+  color: var(--ink);
+}
+
+.lang-slider[aria-checked="true"] .lang-fa {
+  color: #ffffff;
+}
+
+/* RTL Farsi Typography Mode */
+html[lang="fa"] {
+  --font-serif: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+  --font-sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+}
+
+html[lang="fa"] body {
+  line-height: 1.85;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3 {
+  letter-spacing: 0;
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+html[lang="fa"] .letter-salutation {
+  font-style: normal;
+  font-weight: 600;
+}
+
+html[lang="fa"] .farsi-greeting {
+  text-align: right;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
