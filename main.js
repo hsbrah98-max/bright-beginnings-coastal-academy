@@ -109,8 +109,8 @@
     const trackOk = validateRadio("track", "track-error", "Please select a preferred learning track.");
     if (!trackOk && !firstInvalid) firstInvalid = document.getElementById("track-coastal");
 
-    const schedOk = validateRadio("schedule", "schedule-error", "Please select a full-time or part-time schedule.");
-    if (!schedOk && !firstInvalid) firstInvalid = document.getElementById("sched-ft");
+    const schedOk = validateRadio("schedule", "schedule-error", "Please select a core, extended, or part-time schedule.");
+    if (!schedOk && !firstInvalid) firstInvalid = document.getElementById("sched-core");
 
     if (firstInvalid) {
       firstInvalid.focus();
